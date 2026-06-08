@@ -1,0 +1,166 @@
+/* ─────────────────────────────────────────────
+   Glow Workflow Docs — Custom Theme
+   ───────────────────────────────────────────── */
+
+:root {
+  --ifm-color-primary: #3C3489;
+  --ifm-color-primary-dark: #342f7a;
+  --ifm-color-primary-darker: #2f2b73;
+  --ifm-color-primary-darkest: #232060;
+  --ifm-color-primary-light: #4439a0;
+  --ifm-color-primary-lighter: #4e44ac;
+  --ifm-color-primary-lightest: #6861c2;
+
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --ifm-code-font-size: 90%;
+  --ifm-border-radius: 8px;
+  --docusaurus-highlighted-code-line-bg: rgba(60, 52, 137, 0.08);
+
+  /* Custom tokens */
+  --glow-step-bg: #E6F1FB;
+  --glow-step-border: #378ADD;
+  --glow-connector-bg: #FAEEDA;
+  --glow-connector-border: #EF9F27;
+  --glow-process-bg: #EAF3DE;
+  --glow-process-border: #6ABF90;
+  --glow-runtime-bg: #FCEBEB;
+  --glow-runtime-border: #E24B4A;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #9b97e8;
+  --ifm-color-primary-dark: #8480e4;
+  --ifm-color-primary-darker: #7975e2;
+  --ifm-color-primary-darkest: #5751db;
+  --ifm-color-primary-light: #b2aeed;
+  --ifm-color-primary-lighter: #bdbaf0;
+  --ifm-color-primary-lightest: #d8d7f7;
+  --docusaurus-highlighted-code-line-bg: rgba(155, 151, 232, 0.15);
+}
+
+/* ── Hero banner ─────────────────────────────── */
+.hero--primary {
+  background: linear-gradient(135deg, #3C3489 0%, #185FA5 100%);
+}
+
+/* ── Navbar ──────────────────────────────────── */
+.navbar {
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+/* ── Table styles ────────────────────────────── */
+table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+table th {
+  background: var(--ifm-color-primary);
+  color: white;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+[data-theme='dark'] table th {
+  background: #2d2869;
+}
+
+table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ifm-table-border-color);
+  vertical-align: top;
+}
+
+table tr:hover td {
+  background: rgba(60, 52, 137, 0.04);
+}
+
+[data-theme='dark'] table tr:hover td {
+  background: rgba(155, 151, 232, 0.06);
+}
+
+/* ── Code blocks ─────────────────────────────── */
+div[class*='language-sql'] .token.keyword { color: #185FA5; font-weight: 600; }
+div[class*='language-sql'] .token.string  { color: #2d7f1a; }
+
+/* ── Custom admonition for DB tables ─────────── */
+.table-card {
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-border-radius);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.table-card-header {
+  background: var(--ifm-color-primary);
+  color: white;
+  padding: 10px 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-card-body {
+  padding: 12px 16px;
+}
+
+/* ── FK / PK badges ──────────────────────────── */
+.badge-pk {
+  background: #FAEEDA;
+  color: #633806;
+  border: 1px solid #EF9F27;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.badge-fk {
+  background: #E6F1FB;
+  color: #0C447C;
+  border: 1px solid #378ADD;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+/* ── Step / Connector callout blocks ─────────── */
+.step-box, .connector-box, .process-box {
+  border-radius: var(--ifm-border-radius);
+  padding: 12px 16px;
+  margin: 1rem 0;
+  border-left: 4px solid;
+}
+
+.step-box {
+  background: var(--glow-step-bg);
+  border-color: var(--glow-step-border);
+}
+
+.connector-box {
+  background: var(--glow-connector-bg);
+  border-color: var(--glow-connector-border);
+}
+
+.process-box {
+  background: var(--glow-process-bg);
+  border-color: var(--glow-process-border);
+}
+
+/* ── Sidebar ─────────────────────────────────── */
+.menu__link--active {
+  font-weight: 600;
+}
+
+/* ── Pagination ──────────────────────────────── */
+.pagination-nav__link {
+  border-radius: var(--ifm-border-radius);
+}
