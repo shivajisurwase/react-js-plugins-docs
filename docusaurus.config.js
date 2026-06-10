@@ -3,20 +3,35 @@ const { themes: chromaThemes } = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Glow Workflow Docs',
-  tagline: 'Complete reference for the Glow Workflow Application',
-  favicon: 'img/favicon.ico',
-  url: 'https://your-domain.com',
+  title: 'react-js-plugins',
+  tagline: 'A lightweight, type-safe utility toolkit for React & JavaScript developers',
+  favicon: 'img/logo.svg',
+  url: 'https://react-js-plugins.dev',
   baseUrl: '/',
-  organizationName: 'your-org',
-  projectName: 'glow-docs',
+  organizationName: 'shivaji-surwase',
+  projectName: 'react-js-plugins',
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   i18n: { defaultLocale: 'en', locales: ['en'] },
 
   markdown: { mermaid: true },
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      // Offline, build-time full-text search — no external service or API keys.
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        hashed: true,
+        indexDocs: true,
+        indexBlog: false,
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      }),
+    ],
+  ],
 
   presets: [
     [
@@ -26,8 +41,8 @@ const config = {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
-          showLastUpdateTime: true,
-          showLastUpdateAuthor: true,
+          showLastUpdateTime: false,
+          showLastUpdateAuthor: false,
         },
         blog: false,
         theme: { customCss: require.resolve('./src/css/custom.css') },
@@ -38,36 +53,15 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/glow-social-card.png',
+      image: 'img/logo.svg',
 
       navbar: {
-        title: 'Glow Docs',
-        logo: { alt: 'Glow Workflow Logo', src: 'img/logo.svg' },
+        title: 'react-js-plugins',
         items: [
+          { type: 'docSidebar', sidebarId: 'mainSidebar', position: 'left', label: 'Docs' },
           {
-            type: 'docSidebar',
-            sidebarId: 'mainSidebar',
-            position: 'left',
-            label: '📖 Documentation',
-          },
-          {
-            to: '/table-reference',
-            label: '🗄️ Tables',
-            position: 'left',
-          },
-          {
-            to: '/sql-queries',
-            label: '💾 SQL Queries',
-            position: 'left',
-          },
-          {
-            to: '/glossary',
-            label: '📖 Glossary',
-            position: 'left',
-          },
-          {
-            href: 'https://github.com/your-org/glow',
-            label: 'GitHub',
+            href: 'https://www.npmjs.com/package/react-js-plugins',
+            label: 'npm',
             position: 'right',
           },
         ],
@@ -77,34 +71,26 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Guides',
+            title: 'Docs',
             items: [
               { label: 'Introduction', to: '/' },
-              { label: 'Architecture', to: '/architecture/overview' },
-              { label: 'Workflow Designer', to: '/workflow-designer/getting-started' },
-              { label: 'Form Builder', to: '/form-builder/overview' },
+              { label: 'Installation', to: '/installation' },
             ],
           },
           {
-            title: 'Reference',
+            title: 'Community',
             items: [
-              { label: 'Table Reference', to: '/table-reference' },
-              { label: 'SQL Queries', to: '/sql-queries' },
-              { label: 'Glossary', to: '/glossary' },
+              { label: 'npm', href: 'https://www.npmjs.com/package/react-js-plugins' },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Glow Workflow Application. Built with Docusaurus.`,
+        copyright: `MIT © 2022–${new Date().getFullYear()} Shivaji Surwase`,
       },
 
       prism: {
         theme: chromaThemes.oneLight,
         darkTheme: chromaThemes.oneDark,
-        additionalLanguages: ['sql', 'bash', 'json'],
-      },
-
-      mermaid: {
-        theme: { light: 'base', dark: 'dark' },
+        additionalLanguages: ['bash', 'json', 'tsx', 'typescript'],
       },
 
       colorMode: {
@@ -118,14 +104,6 @@ const config = {
           hideable: true,
           autoCollapseCategories: true,
         },
-      },
-
-      algolia: {
-        // Replace with your own Algolia credentials after signing up at https://docsearch.algolia.com
-        appId: 'YOUR_APP_ID',
-        apiKey: 'YOUR_SEARCH_API_KEY',
-        indexName: 'glow-docs',
-        contextualSearch: true,
       },
     }),
 };

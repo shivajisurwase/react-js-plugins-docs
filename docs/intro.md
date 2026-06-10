@@ -5,72 +5,73 @@ sidebar_label: 🏠 Introduction
 slug: /
 ---
 
-# Welcome to Glow Workflow Docs
+# react-js-plugins
 
-**Glow** is a dynamic workflow and form engine built on SQL Server. It lets you design multi-step approval processes, attach rich forms to them, automate steps with background processes, and track every action with a complete audit trail.
+**react-js-plugins** is a lightweight and powerful toolkit for developers, providing reusable solutions for various application requirements. It offers a comprehensive collection of utility functions designed to simplify common development tasks.
 
----
+Key functionalities include **form validation**, **date formatting**, **array/object manipulation**, and **exporting data to Excel**. Additional features include **browser/device detection**, **storage management**, **reducers**, **security**, **performance optimization utilities**, and **string/number formatting** tools.
 
-## What can you build with Glow?
-
-| Use case | Example |
-|---|---|
-| Approval workflows | Leave applications, purchase orders, expense claims |
-| Multi-step forms | Onboarding checklists, survey flows |
-| Automated pipelines | Validate data → update external systems → notify users |
-| Audit-tracked processes | Any process that needs a full history |
-
----
-
-## How this documentation is structured
-
-```
-Glow Docs
-├── Architecture       → How the system is designed (ERD, layers)
-├── Core Concepts      → Steps vs Connectors, Config vs Runtime, Processes
-├── Workflow Designer  → How to create and configure a workflow
-├── Form Builder       → How to add forms and questions to a workflow
-├── Runtime Guide      → How workflows execute in real-time
-├── Notifications      → How alerts are triggered
-├── Table Reference    → All 37 tables with full field descriptions
-├── SQL Query Library  → Copy-ready queries for every use case
-└── Glossary           → Key terms explained simply
-```
-
----
-
-## The two layers at a glance
-
-Glow has two distinct layers — understanding this makes everything else click.
-
-| Layer | Purpose | Tables |
-|---|---|---|
-| **Config layer** | Design-time — define the workflow blueprint | `Workflows`, `WorkflowSteps`, `WorkflowConnectors`, `Questions` … |
-| **Runtime layer** | Run-time — live executions and user responses | `WorkflowInstances`, `WorkflowInstanceSteps`, `WorkflowInstanceResponses` |
-
-:::tip Think of it this way
-The **config layer** is the blueprint of a building. The **runtime layer** is what happens when people actually live in it.
+:::note Type-safe & cross-browser
+This lightweight and type-safe package is written in **TypeScript** and offers full support for all utilities across all modern browsers.
 :::
+
+---
+
+## Why react-js-plugins?
+
+| Feature | Description |
+|---|---|
+| 🪶 **Lightweight** | Minimal footprint, tree-shakeable utilities. |
+| 🛡️ **Type-safe** | Written in TypeScript with full type definitions. |
+| 🌍 **Cross-browser** | Works on all modern browsers. |
+| 🧰 **Comprehensive** | 200+ utilities for arrays, objects, dates, DOM, security and more. |
+
+---
+
+## Categories
+
+| Category | What it covers |
+|---|---|
+| 🌐 **API & Networking** | Preconfigured Axios instances with auth, encryption & error handling. |
+| 📚 **Array Utilities** | Diff, chunk, group, merge, dedupe, transform and more. |
+| 🧩 **Object Utilities** | Deep clone/merge/equal, nested access, flatten. |
+| 📝 **Form Utilities** | Formik validation helpers. |
+| ✅ **Validation** | 30+ type & format validators (email, URL, UUID, IP…). |
+| 🔐 **Security & Encryption** | AES encryption/decryption, password generation, HTML escaping. |
+| 🖱️ **DOM & Events** | Selectors, listeners, input guards, scroll & visibility helpers. |
+| 📁 **File & Data Export** | Excel/CSV import-export, base64/blob conversions. |
+| 🌍 **Browser & Storage** | Navigation, cookies, clipboard, storage, device detection. |
+| 🔤 **String Utilities** | Capitalize, truncate, camelCase, URI encode/decode. |
+| 📅 **Date & Time** | Formatting, timezones, UTC conversion, financial year. |
+| 🔢 **Number & Currency** | Currency formatting, percentages, tax, separators. |
+| 🛠️ **Utility & Helpers** | Modals, reducers, UUID, safe execution, logging. |
+
+---
+
+## Browser Support
+
+| ![Firefox](https://raw.githubusercontent.com/alrra/browser-logos/main/src/firefox/firefox_48x48.png) | ![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/main/src/chrome/chrome_48x48.png) | ![Safari](https://raw.githubusercontent.com/alrra/browser-logos/main/src/safari/safari_48x48.png) | ![Opera](https://raw.githubusercontent.com/alrra/browser-logos/main/src/opera/opera_48x48.png) | ![Edge](https://raw.githubusercontent.com/alrra/browser-logos/main/src/edge/edge_48x48.png) |
+| --- | --- | --- | --- | --- |
+| Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ |
 
 ---
 
 ## Quick start
 
-1. Read [Architecture Overview](/architecture/overview) to understand the big picture
-2. Understand [Steps vs Connectors](/concepts/steps-vs-connectors) — the most important concept
-3. Follow the [Workflow Designer Guide](/workflow-designer/getting-started) to build your first workflow
-4. Use the [SQL Query Library](/sql-queries) for day-to-day queries
+```bash
+npm install react-js-plugins
+```
+
+```ts
+import { _isValidEmail, _groupBy, _dateFormat } from 'react-js-plugins';
+
+_isValidEmail('user@example.com'); // true
+_groupBy(users, 'department');
+_dateFormat(new Date(), 'YYYY-MM-DD');
+```
+
+Head to [Installation](/installation) to get set up, then browse any utility from the sidebar.
 
 ---
 
-## Database info
-
-All tables live in the `[GlowConfigDev].[Glow]` schema on SQL Server.
-
-```sql
--- List all Glow tables
-SELECT TABLE_SCHEMA, TABLE_NAME
-FROM   [GlowConfigDev].INFORMATION_SCHEMA.TABLES
-WHERE  TABLE_SCHEMA = 'Glow'
-ORDER BY TABLE_NAME;
-```
+**Author:** Shivaji Surwase &nbsp;•&nbsp; **License:** MIT © 2022–2026 &nbsp;•&nbsp; Approved by the [NPM Community](https://docs.npmjs.com/policies/open-source-terms)
