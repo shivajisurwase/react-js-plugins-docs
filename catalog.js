@@ -4,6 +4,24 @@
 
 const catalog = [
   {
+    id: 'lazyload',
+    label: '⏳ Lazy Loading & Theming',
+    fns: [
+      { name: 'LazyLoader', summary: 'Wraps React.lazy around a dynamic import and returns a component that renders it inside a Suspense boundary (with a themed loading screen and NProgress bar) and an ErrorBoundary that auto-reloads the page on error in production.', code: `import { Routes, Route } from 'react-router-dom';
+
+const Dashboard = LazyLoader(() => import('./pages/Dashboard'));
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
+  );
+}` },
+      { name: '_setLoaderTheme', summary: "Sets the dark/light background colors used by LazyLoader's loading screen fallback (selected at render time based on a theme value in localStorage).", code: `_setLoaderTheme({ dark: '#121212', light: '#fafafa' });` },
+    ],
+  },
+  {
     id: 'api',
     label: '🌐 API & Networking',
     fns: [
@@ -35,11 +53,12 @@ const catalog = [
       { name: '_arrayToObject', summary: 'Converts an array of key-value pairs to an object.', code: `_arrayToObject([['a', 1], ['b', 2]]); // { a: 1, b: 2 }` },
       { name: '_arrayToObjectByKey', summary: 'Converts an array of objects to an object using a key.', code: `_arrayToObjectByKey(users, 'id');` },
       { name: '_asyncMap', summary: 'Async map over array items one by one (sequential).', code: `const results = await _asyncMap(ids, fetchById);` },
+      { name: '_throttle', summary: 'Returns a throttled wrapper that invokes the function immediately, then ignores subsequent calls until the given limit (ms) has elapsed.', code: `const throttled = _throttle((x) => console.log(x), 200);
+throttled(1);` },
       { name: '_average', summary: 'Calculates the average of numbers in an array.', code: `_average([4, 8]); // 6` },
       { name: '_batchProcess', summary: 'Processes an array of data in asynchronous batches.', code: `await _batchProcess(myArray, 10, async (item) => {
   await handleItem(item);
 });` },
-      { name: '_chunk', summary: 'Splits an array into chunks of a given size.', code: `const parts = _chunk([1, 2, 3, 4], 2); // [[1, 2], [3, 4]]` },
       { name: '_deepCloneArray', summary: 'Deeply clones an array of objects.', code: `const cloned = _deepCloneArray(originalArray);` },
       { name: '_deepCompareArrays', summary: 'Checks if two arrays are deeply equal.', code: `const isEqual = _deepCompareArrays(arr1, arr2);` },
       { name: '_extractKeyValues', summary: 'Extracts all non-undefined values for a specific key from an array.', code: `const employees = [
@@ -76,11 +95,11 @@ _extractUniqueValues(employees, 'department'); // ['HR', 'IT']` },
       { name: '_hasItem', summary: 'Searches recursively in a menu tree to find an item by path.', code: `const item = _hasItem(menuItems, '/dashboard');` },
       { name: '_isEmptyArray', summary: 'Checks if a given value is an empty array.', code: `const isEmpty = _isEmptyArray([]);` },
       { name: '_isInArray', summary: 'Checks if a value exists in an array.', code: `_isInArray(['a', 'b'], 'b'); // true` },
-      { name: '_isValueInArray', summary: 'Checks whether a value exists in a given array.', code: `const exists = _isValueInArray([1, 2, 3], 2);` },
       { name: '_mapAsync', summary: 'Parallel async map over an array.', code: `const data = await _mapAsync(users, fetchDetails);` },
       { name: '_mergeArrays', summary: 'Merges two arrays and removes duplicates.', code: `const merged = _mergeArrays(arr1, arr2);` },
       { name: '_mergeArraysByKey', summary: 'Merges two arrays of objects based on a common key.', code: `const merged = _mergeArraysByKey(arr1, arr2, 'id');` },
       { name: '_removeFalsy', summary: "Removes all falsy values (false, 0, '', null, undefined, NaN) from an array.", code: `const cleaned = _removeFalsy([0, 1, false, 2, '', 3]); // [1, 2, 3]` },
+      { name: '_sanitizeArray', summary: 'Validates that a value is a non-empty array, then filters out falsy values from it; returns [] (and logs a warning) for invalid input.', code: `const cleaned = _sanitizeArray([0, 1, false, 2, null, 3]);` },
       { name: '_removeDuplicateByKey', summary: 'Removes duplicates based on a specific key (e.g. id), keeping the first occurrence.', code: `const users = [
   { id: 1, name: 'Alice' },
   { id: 2, name: 'Bob' },
@@ -90,12 +109,21 @@ const uniqueUsers = _removeDuplicateByKey(users, 'id');
 // [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }]` },
       { name: '_removeDuplicates', summary: 'Removes duplicate objects based on a key.', code: `const cleaned = _removeDuplicates(data, 'email');` },
       { name: '_sortByKey', summary: 'Sorts an array of objects by a specific key.', code: `const sorted = _sortByKey(products, 'price');` },
-      { name: '_sum', summary: 'Returns the sum of an array of numbers.', code: `_sum([1, 2, 3]); // 6` },
       { name: '_swapArrayByKey', summary: 'Sorts an array in descending order based on a key.', code: `const sorted = _swapArrayByKey(data, 'score');` },
       { name: '_swapArrayElements', summary: 'Swaps two elements in an array.', code: `_swapArrayElements(arr, 0, 1);` },
       { name: '_transformArray', summary: 'Applies a transformation function to each item in an array.', code: `const result = _transformArray(users, (user) => user.name);` },
-      { name: '_transformAsyncData', summary: 'Applies a transformer to each array item asynchronously.', code: `const updated = await _transformAsyncData(data, transformFn);` },
       { name: '_updateObjectInArray', summary: 'Updates a matching object in an array by key-value.', code: `const updated = _updateObjectInArray(users, 'id', '123', { name: 'New Name' });` },
+      { name: '_first', summary: 'Returns the first element of an array, or undefined if empty.', code: `_first([1, 2, 3]); // 1` },
+      { name: '_last', summary: 'Returns the last element of an array, or undefined if empty.', code: `_last([1, 2, 3]); // 3` },
+      { name: '_flattenDeep', summary: 'Recursively flattens a nested array to a single level.', code: `_flattenDeep([1, [2, [3, [4]]]]); // [1, 2, 3, 4]` },
+      { name: '_compact', summary: 'Removes all falsy values from an array.', code: `_compact([0, 1, false, 2, '', 3]); // [1, 2, 3]` },
+      { name: '_zip', summary: 'Combines multiple arrays into an array of grouped tuples, index by index.', code: `_zip([1, 2], ['a', 'b']); // [[1, 'a'], [2, 'b']]` },
+      { name: '_countBy', summary: 'Groups array items by the result of an iteratee and counts items in each group.', code: `_countBy([1, 2, 3, 4], (n) => (n % 2 === 0 ? 'even' : 'odd'));
+// { odd: 2, even: 2 }` },
+      { name: '_partition', summary: 'Splits an array into two arrays based on a predicate: items that pass, and items that fail.', code: `const [evens, odds] = _partition([1, 2, 3, 4], (n) => n % 2 === 0);` },
+      { name: '_replaceAt', summary: 'Returns a new array with the element at a given index replaced.', code: `_replaceAt([1, 2, 3], 1, 99); // [1, 99, 3]` },
+      { name: '_removeAt', summary: 'Returns a new array with the element at a given index removed.', code: `_removeAt([1, 2, 3], 1); // [1, 3]` },
+      { name: '_sumArray', summary: 'Returns the sum of an array of numbers.', code: `_sumArray([1, 2, 3]); // 6` },
     ],
   },
   {
@@ -112,14 +140,17 @@ const uniqueUsers = _removeDuplicateByKey(users, 'id');
       { name: '_getNestedProperty', summary: 'Retrieves a value from an object using a string path.', code: `const value = _getNestedProperty(user, 'profile.name');` },
       { name: '_getObjectValues', summary: 'Returns object values as an array.', code: `_getObjectValues({ a: 1, b: 2 }); // [1, 2]` },
       { name: '_getValueByKey', summary: 'Returns the value of a key from an object.', code: `const value = _getValueByKey(obj, 'username');` },
+      { name: '_hasKey', summary: "Checks whether an object has a given key as an own property using Object.prototype.hasOwnProperty.", code: `const exists = _hasKey({ a: 1 }, 'a'); // true` },
+      { name: '_hasValue', summary: "Returns true if a value is neither undefined nor null.", code: `const present = _hasValue(0); // true` },
       { name: '_isEmptyObject', summary: 'Checks if an object has no own properties.', code: `const isObjEmpty = _isEmptyObject({});` },
       { name: '_isEqual', summary: 'Checks deep equality of two values using JSON.stringify.', code: `const isSame = _isEqual(obj1, obj2);` },
-      { name: '_isFreeze', summary: 'Checks if an object is frozen.', code: `_isFreeze(obj); // true / false` },
-      { name: '_isSeal', summary: 'Checks if an object is sealed.', code: `_isSeal(obj); // true / false` },
       { name: '_mapObject', summary: 'Maps over an object and returns an array using a callback.', code: `const result = _mapObject(myObj, (key, value) => \`\${key}: \${value}\`);` },
       { name: '_mergeObjects', summary: "Merges two objects, giving priority to the second object's properties.", code: `const merged = _mergeObjects(obj1, obj2);` },
       { name: '_objectToArray', summary: 'Converts an object to an array of key-value pairs.', code: `_objectToArray({ a: 1 }); // [['a', 1]]` },
-      { name: '_setNestedProperty', summary: 'Sets a deeply nested property in an object using a string path.', code: `_setNestedProperty(obj, 'user.address.city', 'Mumbai');` },
+      { name: '_pick', summary: 'Returns a new object containing only the specified keys.', code: `_pick({ a: 1, b: 2, c: 3 }, ['a', 'c']); // { a: 1, c: 3 }` },
+      { name: '_omit', summary: 'Returns a new object excluding the specified keys.', code: `_omit({ a: 1, b: 2, c: 3 }, ['b']); // { a: 1, c: 3 }` },
+      { name: '_invert', summary: "Swaps an object's keys and values.", code: `_invert({ a: 'x', b: 'y' }); // { x: 'a', y: 'b' }` },
+      { name: '_objectSize', summary: 'Returns the number of own enumerable properties on an object.', code: `_objectSize({ a: 1, b: 2 }); // 2` },
     ],
   },
   {
@@ -136,41 +167,44 @@ const uniqueUsers = _removeDuplicateByKey(users, 'id');
     id: 'validation',
     label: '✅ Validation',
     fns: [
-      { name: '_isValidBase64', summary: 'Checks if a string is a valid Base64-encoded value.', code: `const isValid = _isValidBase64('U29tZSB0ZXh0');` },
-      { name: '_isValidBlob', summary: 'Checks if the input is a Blob.', code: `const isValid = _isValidBlob(new Blob(['text']));` },
-      { name: '_isValidBoolean', summary: 'Checks if the input is a boolean.', code: `const isValid = _isValidBoolean(true);` },
-      { name: '_isValidCreditCard', summary: 'Checks if a string matches known credit card patterns.', code: `const isValid = _isValidCreditCard('4111111111111111');` },
-      { name: '_isValidDate', summary: 'Checks if a string matches the YYYY-MM-DD date format.', code: `const isValid = _isValidDate('2025-04-09');` },
-      { name: '_isValidDateObject', summary: 'Checks if the input is a valid Date object.', code: `const isValid = _isValidDateObject(new Date());` },
-      { name: '_isValidDateRange', summary: 'Checks if the start date is earlier than or equal to the end date.', code: `const isValid = _isValidDateRange('2025-01-01', '2025-12-31');` },
-      { name: '_isValidDateTime', summary: 'Checks if a string matches the YYYY-MM-DDTHH:mm:ss format.', code: `const isValid = _isValidDateTime('2025-04-09T12:30:00');` },
-      { name: '_isValidDateString', summary: 'Checks if the string can be parsed as a valid date.', code: `const isValid = _isValidDateString('2025-04-09');` },
-      { name: '_isValidEmail', summary: 'Checks if a string is a valid email address.', code: `const isValid = _isValidEmail('user@example.com');` },
-      { name: '_isValidEvent', summary: 'Checks if the input is an instance of Event.', code: `const isValid = _isValidEvent(new Event('click'));` },
-      { name: '_isValidFile', summary: 'Checks if the input is a File.', code: `const isValid = _isValidFile(new File([''], 'file.txt'));` },
-      { name: '_isValidFormData', summary: 'Checks if the input is a FormData instance.', code: `const isValid = _isValidFormData(new FormData());` },
-      { name: '_isValidFunction', summary: 'Checks if the input is a valid function.', code: `const isValid = _isValidFunction(() => {});` },
-      { name: '_isValidHexColor', summary: 'Checks if a string is a valid hex color code.', code: `const isValid = _isValidHexColor('#FF5733');` },
-      { name: '_isValidHTMLCollection', summary: 'Checks if the input is an HTMLCollection.', code: `const isValid = _isValidHTMLCollection(document.forms);` },
-      { name: '_isValidHTMLElement', summary: 'Checks if the input is an instance of HTMLElement.', code: `const isValid = _isValidHTMLElement(document.body);` },
-      { name: '_isValidIP', summary: 'Checks if a string is a valid IPv4 address.', code: `const isValid = _isValidIP('192.168.1.1');` },
-      { name: '_isValidJSON', summary: 'Checks if a string is valid JSON.', code: `const isValid = _isValidJSON('{"name":"John"}');` },
-      { name: '_isValidMacAddress', summary: 'Checks if a string is a valid MAC address.', code: `const isValid = _isValidMacAddress('00:1A:2B:3C:4D:5E');` },
-      { name: '_isValidNode', summary: 'Checks if the input is a Node.', code: `const isValid = _isValidNode(document.createTextNode('text'));` },
-      { name: '_isValidNodeList', summary: 'Checks if the input is a NodeList.', code: `const isValid = _isValidNodeList(document.querySelectorAll('div'));` },
-      { name: '_isValidNumber', summary: 'Checks if the input is a valid number.', code: `const isValid = _isValidNumber(123.45);` },
-      { name: '_isValidPassword', summary: 'Checks if a password has 8+ characters, at least 1 letter and 1 number.', code: `const isValid = _isValidPassword('Abc12345');` },
-      { name: '_isValidPhoneNumber', summary: 'Checks if a string is a valid international phone number (10–15 digits).', code: `const isValid = _isValidPhoneNumber('+919876543210');` },
-      { name: '_isValidPromise', summary: 'Checks if the input is a Promise.', code: `const isValid = _isValidPromise(Promise.resolve());` },
-      { name: '_isValidRegExp', summary: 'Checks if the input is a regular expression.', code: `const isValid = _isValidRegExp(/abc/);` },
+      { name: '_isBase64', summary: 'Checks if a string is a valid Base64-encoded value.', code: `const isValid = _isBase64('U29tZSB0ZXh0');` },
+      { name: '_isBlob', summary: 'Checks if the input is a Blob.', code: `const isValid = _isBlob(new Blob(['text']));` },
+      { name: '_isBoolean', summary: 'Checks if the input is a boolean.', code: `const isValid = _isBoolean(true);` },
+      { name: '_isDate', summary: 'Checks if a string matches the YYYY-MM-DD date format.', code: `const isValid = _isDate('2025-04-09');` },
+      { name: '_isDateObject', summary: 'Checks if the input is a valid Date object.', code: `const isValid = _isDateObject(new Date());` },
+      { name: '_isDateTime', summary: 'Checks if a string matches the YYYY-MM-DDTHH:mm:ss format.', code: `const isValid = _isDateTime('2025-04-09T12:30:00');` },
+      { name: '_isDateString', summary: 'Checks if the string can be parsed as a valid date.', code: `const isValid = _isDateString('2025-04-09');` },
+      { name: '_isEvent', summary: 'Checks if the input is an instance of Event.', code: `const isValid = _isEvent(new Event('click'));` },
+      { name: '_isFile', summary: 'Checks if the input is a File.', code: `const isValid = _isFile(new File([''], 'file.txt'));` },
+      { name: '_isFormData', summary: 'Checks if the input is a FormData instance.', code: `const isValid = _isFormData(new FormData());` },
+      { name: '_isFunction', summary: 'Checks if the input is a valid function.', code: `const isValid = _isFunction(() => {});` },
+      { name: '_isHTMLElement', summary: 'Checks if the input is an instance of HTMLElement.', code: `const isValid = _isHTMLElement(document.body);` },
+      { name: '_isJSON', summary: 'Checks if a string is valid JSON.', code: `const isValid = _isJSON('{"name":"John"}');` },
+      { name: '_isNode', summary: 'Checks if the input is a Node.', code: `const isValid = _isNode(document.createTextNode('text'));` },
+      { name: '_isNodeList', summary: 'Checks if the input is a NodeList.', code: `const isValid = _isNodeList(document.querySelectorAll('div'));` },
+      { name: '_isNumber', summary: 'Checks if the input is a valid number.', code: `const isValid = _isNumber(123.45);` },
+      { name: '_isPromise', summary: 'Checks if the input is a Promise.', code: `const isValid = _isPromise(Promise.resolve());` },
+      { name: '_isRegExp', summary: 'Checks if the input is a regular expression.', code: `const isValid = _isRegExp(/abc/);` },
       { name: '_isValidString', summary: 'Checks if the input is a non-empty string.', code: `const isValid = _isValidString('Hello');` },
-      { name: '_isValidTime', summary: 'Checks if a string is a valid 24-hour HH:mm format.', code: `const isValid = _isValidTime('23:59');` },
-      { name: '_isValidURL', summary: 'Checks if a string is a valid URL format.', code: `const isValid = _isValidURL('https://example.com');` },
-      { name: '_isValidURLSearchParams', summary: 'Checks if the input is a URLSearchParams instance.', code: `const isValid = _isValidURLSearchParams(new URLSearchParams());` },
-      { name: '_isValidUsername', summary: 'Checks if a username is 3+ characters and contains only letters, numbers, dots, underscores, or hyphens.', code: `const isValid = _isValidUsername('john_doe');` },
-      { name: '_isValidUUID', summary: 'Checks if a string is a valid UUID (v1 to v5).', code: `const isValid = _isValidUUID('550e8400-e29b-41d4-a716-446655440000');` },
+      { name: '_isTime', summary: 'Checks if a string is a valid 24-hour HH:mm format.', code: `const isValid = _isTime('23:59');` },
+      { name: '_isURL', summary: 'Checks if a string is a valid URL format.', code: `const isValid = _isURL('https://example.com');` },
+      { name: '_isURLSearchParams', summary: 'Checks if the input is a URLSearchParams instance.', code: `const isValid = _isURLSearchParams(new URLSearchParams());` },
       { name: '_isTruncate', summary: 'Checks if text would be truncated based on the character limit.', code: `_isTruncate('This is a long text example', 10);
 // true` },
+      { name: '_isCriteriaGroup', summary: 'Checks whether a given criteria node is a group node (has nested rules) rather than a single condition row.', code: `const isGroup = _isCriteriaGroup(node);` },
+      { name: '_isArray', summary: 'Checks if the input is an array.', code: `const isValid = _isArray([1, 2, 3]);` },
+      { name: '_isObject', summary: 'Checks if the input is a plain object.', code: `const isValid = _isObject({ a: 1 });` },
+      { name: '_isString', summary: 'Checks if the input is a string.', code: `const isValid = _isString('hello');` },
+      { name: '_isFiniteNumber', summary: 'Checks if the input is a finite number (excludes NaN, Infinity, -Infinity).', code: `const isValid = _isFiniteNumber(42);` },
+      { name: '_isNull', summary: 'Checks if the input is strictly null.', code: `const isValid = _isNull(null); // true` },
+      { name: '_isUndefined', summary: 'Checks if the input is strictly undefined.', code: `const isValid = _isUndefined(undefined); // true` },
+      { name: '_isNullOrUndefined', summary: 'Checks if the input is either null or undefined.', code: `const isValid = _isNullOrUndefined(null); // true` },
+      { name: '_isEven', summary: 'Checks if a number is even.', code: `const even = _isEven(4); // true` },
+      { name: '_isOdd', summary: 'Checks if a number is odd.', code: `const odd = _isOdd(3); // true` },
+      { name: '_isObjectEmpty', summary: 'Checks if an object has no own enumerable properties.', code: `const empty = _isObjectEmpty({}); // true` },
+      { name: '_isToday', summary: "Checks if a given date falls on today's date.", code: `const today = _isToday(new Date()); // true` },
+      { name: '_isFutureDate', summary: 'Checks if a given date is after the current date/time.', code: `const future = _isFutureDate(new Date('2099-01-01')); // true` },
+      { name: '_isPastDate', summary: 'Checks if a given date is before the current date/time.', code: `const past = _isPastDate(new Date('2000-01-01')); // true` },
     ],
   },
   {
@@ -260,6 +294,8 @@ _downloadBase64File(base64Image, 'my-picture.png');
 const base64PDF = 'JVBERi0xLjQKJeLjz9MNCjEgMCBvYmoK...';
 _downloadBase64File(base64PDF, 'invoice.pdf');` },
       { name: '_downloadBlob', summary: 'Triggers download of a Blob object.', code: `_downloadBlob(blob, 'myfile.pdf');` },
+      { name: '_downloadFile', summary: "Downloads a file from an HTTP-like response object, inferring the file extension from the response's content-type header and appending it to the default filename.", code: `_downloadFile(axiosResponse, 'export');
+// saves e.g. 'export.pdf' depending on content-type` },
       { name: '_exportExcel', summary: 'Exports JSON data to an Excel or CSV file.', code: `await _exportExcel({
   data: [
     { name: 'siya', age: 5 },
@@ -340,13 +376,24 @@ if (text) {
       { name: '_parseJSON', summary: 'Securely parses a JSON string and returns a fully deep-parsed JavaScript object, preventing errors from malformed or nested JSON data.', code: `const obj = _parseJSON(jsonString);` },
       { name: '_stringifyJSON', summary: 'Securely serializes a JavaScript object into a JSON string, ensuring proper handling of nested structures and special characters.', code: `const str = _stringifyJSON(obj);` },
       { name: '_toCamelCase', summary: 'Converts kebab-case or snake_case to camelCase.', code: `_toCamelCase('hello_world'); // helloWorld` },
+      { name: '_toTitleCase', summary: 'Converts a string to Title Case, capitalizing the first letter of each word.', code: `_toTitleCase('hello world'); // 'Hello World'` },
+      { name: '_toKeyString', summary: 'Converts a string into a normalized key-safe string (e.g. for use as an object key or identifier).', code: `_toKeyString('User Name!'); // 'user_name'` },
+      { name: '_padStart', summary: "Pads a string to a target length by adding a fill string at the start.", code: `_padStart('5', 3, '0'); // '005'` },
+      { name: '_padEnd', summary: "Pads a string to a target length by adding a fill string at the end.", code: `_padEnd('5', 3, '0'); // '500'` },
+      { name: '_repeat', summary: 'Repeats a string a given number of times.', code: `_repeat('ab', 3); // 'ababab'` },
+      { name: '_reverseString', summary: 'Reverses the characters of a string.', code: `_reverseString('hello'); // 'olleh'` },
+      { name: '_countOccurrences', summary: 'Counts how many times a substring occurs within a string.', code: `_countOccurrences('banana', 'a'); // 3` },
+      { name: '_slugify', summary: 'Converts a string into a URL-friendly slug.', code: `_slugify('Hello, World!'); // 'hello-world'` },
+      { name: '_stripHTML', summary: 'Removes HTML tags from a string, leaving only the text content.', code: `_stripHTML('<p>Hello <b>World</b></p>'); // 'Hello World'` },
+      { name: '_wordCount', summary: 'Counts the number of words in a string.', code: `_wordCount('The quick brown fox'); // 4` },
+      { name: '_randomString', summary: 'Generates a random alphanumeric string of a given length.', code: `const id = _randomString(8);` },
+      { name: '_formatTimeAgo', summary: "Formats a date as a relative 'time ago' string (e.g. '5 minutes ago').", code: `_formatTimeAgo(new Date(Date.now() - 5 * 60000)); // '5 minutes ago'` },
     ],
   },
   {
     id: 'date',
     label: '📅 Date & Time',
     fns: [
-      { name: '_calculateTimeDifference', summary: 'Returns the difference between two dates in a readable format.', code: `_calculateTimeDifference(start, end); // '1d 2h 3m 4s'` },
       { name: '_dateFormat', summary: 'Formats a date using Moment.js with the specified format.', code: `const formatted = _dateFormat(new Date(), 'YYYY-MM-DD');` },
       { name: '_dateTransformer', summary: 'Recursively formats all dates in an object or array.', code: `const result = _dateTransformer(data);` },
       { name: '_formatDate', summary: 'Formats a date based on a custom pattern.', code: `_formatDate(new Date(), 'YMD'); // e.g., 'Apr 9, 2025'` },
@@ -356,6 +403,7 @@ if (text) {
   format: 'DATETIME_SHORT',
 }); // '9/7/2024, 3:30 pm'` },
       { name: '_getFinancialYear', summary: "Returns the current financial year based on today's date.", code: `const fy = _getFinancialYear();` },
+      { name: '_localeDateFormat', summary: "Formats a date using Intl.DateTimeFormat for a given locale (default 'en-IN') with default year/month/day options that can be overridden.", code: `const formatted = _localeDateFormat(new Date(), 'en-IN');` },
       { name: '_getStartStopTime', summary: "Returns the start and end datetime of a given date's month in a specified format.", code: `const { startTime, stopTime } = _getStartStopTime(new Date());` },
       { name: '_convertLocalToUTC', summary: 'Converts a local date/time (your system timezone) into a UTC ISO timestamp.', code: `const utc = _convertLocalToUTC('2022-11-24T17:45:50');
 console.log(utc);
@@ -369,6 +417,12 @@ console.log(local);
 }); // '2024-07-09 17:30'` },
       { name: '_isLeapYear', summary: 'Determines whether a given year is a leap year based on calendar rules.', code: `const isLeap = _isLeapYear(2024); // true` },
       { name: '_isWeekend', summary: 'Checks if a given date falls on a weekend (Saturday or Sunday).', code: `const weekend = _isWeekend(new Date('2025-06-08')); // true (Sunday)` },
+      { name: '_addDays', summary: 'Returns a new Date with a given number of days added (or subtracted, if negative).', code: `_addDays(new Date('2025-01-01'), 10); // 2025-01-11` },
+      { name: '_diffInDays', summary: 'Returns the whole number of days between two dates.', code: `_diffInDays(new Date('2025-01-01'), new Date('2025-01-11')); // 10` },
+      { name: '_startOfDay', summary: 'Returns a new Date set to midnight (00:00:00.000) of the given date.', code: `_startOfDay(new Date('2025-06-08T15:30:00'));
+// 2025-06-08T00:00:00.000` },
+      { name: '_endOfDay', summary: 'Returns a new Date set to the last millisecond (23:59:59.999) of the given date.', code: `_endOfDay(new Date('2025-06-08T15:30:00'));
+// 2025-06-08T23:59:59.999` },
     ],
   },
   {
@@ -378,7 +432,13 @@ console.log(local);
       { name: '_calPercentage', summary: 'Calculates the percentage of a value relative to a total.', code: `_calPercentage(40, 200); // 20` },
       { name: '_convertToCurrency', summary: 'Converts a number to a formatted currency string.', code: `const price = _convertToCurrency(2500, 'INR');` },
       { name: '_getPriceAfterTax', summary: 'Adds tax to a given price.', code: `_getPriceAfterTax(100, 18); // 118` },
+      { name: '_snipDecimals', summary: 'Truncates (does not round) a number or numeric string to a given number of decimal places, returning a string.', code: `const trimmed = _snipDecimals(12.34567, 2); // '12.34'` },
       { name: '_thousandSeparator', summary: 'Formats a number with thousand separators and fixed decimal precision.', code: `const formatted = _thousandSeparator(1234567.89);` },
+      { name: '_clamp', summary: 'Restricts a number to lie within a given minimum and maximum range.', code: `_clamp(15, 0, 10); // 10` },
+      { name: '_roundTo', summary: 'Rounds a number to a given number of decimal places.', code: `_roundTo(3.14159, 2); // 3.14` },
+      { name: '_randomInt', summary: 'Returns a random integer between a minimum and maximum value (inclusive).', code: `_randomInt(1, 6); // e.g. 4` },
+      { name: '_hexToRgb', summary: 'Converts a hex color string to an { r, g, b } object.', code: `_hexToRgb('#FF5733'); // { r: 255, g: 87, b: 51 }` },
+      { name: '_rgbToHex', summary: 'Converts RGB values to a hex color string.', code: `_rgbToHex(255, 87, 51); // '#ff5733'` },
     ],
   },
   {
@@ -413,6 +473,7 @@ console.log(id); // e.g., '3b12f1df-5232-4e6b-8f36-3a4e5f7f8b84'` },
       { name: '_handleChildrenMenu', summary: 'Recursively sets the assigned state and permissions of child nodes.', code: `_handleChildrenMenu(menuList, parentKey, checked);` },
       { name: '_handleParentNode', summary: 'Recursively updates parent permissions based on child permissions.', code: `_handleParentNode(menuList, menuId, permissionKey);` },
       { name: '_handleParentsMenu', summary: "Recursively updates a parent menu's assigned state and permissions based on its children.", code: `_handleParentsMenu(menuList, menuId);` },
+      { name: '_handlePermissions', summary: 'Returns a new menu array with the target item\'s permission set for a given key, auto-syncing any "read" permission key and recomputing its assigned state.', code: `const updated = _handlePermissions(menuList, targetMenuObj, 'write', true);` },
       { name: '_handleSafe', summary: 'Executes a synchronous or asynchronous action safely, handling errors and an optional finally block without breaking the application.', code: `await _handleSafe(
   async () => {
     await someAsyncTask();
@@ -427,7 +488,47 @@ console.log(id); // e.g., '3b12f1df-5232-4e6b-8f36-3a4e5f7f8b84'` },
       { name: '_isNotEmpty', summary: "Checks if a given value is not empty — returns false for empty arrays, empty objects, and falsy values like null, undefined, false, or ''.", code: `const isEmpty = _isNotEmpty([]);` },
       { name: '_log', summary: 'Logs a styled message to the console with a specified log level (log, info, warn, error).', code: `_log('UserService', 'Fetching user details...', 'info');` },
       { name: '_sleep', summary: 'Creates a delay for a given time using a Promise.', code: `await _sleep(1000); // Wait 1 second` },
+      { name: '_promise', summary: 'Returns a Promise that resolves after the given number of milliseconds (identical implementation to _sleep).', code: `await _promise(500);` },
       { name: '_throwError', summary: 'Throws an error with an optional context object and logs it to the console.', code: `_throwError('Something went wrong');` },
+      { name: '_debounce', summary: 'Returns a debounced wrapper that delays invoking a function until a given wait time has passed since the last call.', code: `const debounced = _debounce(() => search(query), 300);
+debounced();` },
+      { name: '_parseQueryString', summary: 'Parses a URL query string into a plain object of key-value pairs.', code: `_parseQueryString('?id=123&active=true');
+// { id: '123', active: 'true' }` },
+      { name: '_toQueryString', summary: 'Serializes a plain object into a URL query string.', code: `_toQueryString({ id: 123, active: true }); // 'id=123&active=true'` },
+      { name: '_disableDevTools', summary: 'Disables common browser DevTools shortcuts and the right-click context menu, typically used in production builds.', code: `_disableDevTools();` },
+      { name: '_injectCSS', summary: 'Injects a raw CSS string into the document as a <style> tag.', code: `_injectCSS('.hidden { display: none; }');` },
+      { name: '_combineClasses', summary: 'Combines multiple class name values (strings, conditionals, arrays) into a single space-separated className string.', code: `_combineClasses('btn', isActive && 'btn-active', ['extra-class']);
+// 'btn btn-active extra-class'` },
+      { name: '_speak', summary: 'Speaks the given text aloud using the browser SpeechSynthesis API.', code: `_speak('Hello there!');` },
+      { name: '_executeJsonLogic', summary: 'Evaluates a JsonLogic rule object against a data object and returns the result.', code: `_executeJsonLogic({ '==': [{ var: 'status' }, 'active'] }, { status: 'active' });
+// true` },
+      { name: '_convertKeysToLabelPairs', summary: 'Converts an object of key-value pairs into an array of { label, value } pairs, useful for populating select/dropdown options.', code: `_convertKeysToLabelPairs({ active: 'Active', inactive: 'Inactive' });
+// [{ label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]` },
+    ],
+  },
+  {
+    id: 'criteria',
+    label: '🧮 Criteria Builder',
+    fns: [
+      { name: '_createDefaultRow', summary: 'Creates a default, empty criteria row (a single condition) for use in a query/criteria builder.', code: `const row = _createDefaultRow();` },
+      { name: '_createDefaultGroup', summary: 'Creates a default, empty criteria group (a container of rows/groups joined by AND/OR) for use in a query/criteria builder.', code: `const group = _createDefaultGroup();` },
+      { name: '_parseValue', summary: "Parses a raw criteria value into its appropriate JavaScript type (number, boolean, date, etc.) based on the field's declared type.", code: `_parseValue('123', 'number'); // 123` },
+      { name: '_buildCriteria', summary: 'Builds a nested criteria object (rows and groups) from a flat criteria structure.', code: `const criteria = _buildCriteria(flatRows);` },
+      { name: '_buildFlatCriteria', summary: 'Flattens a nested criteria object (rows and groups) into a flat array structure.', code: `const flat = _buildFlatCriteria(criteria);` },
+      { name: '_parseCriteria', summary: 'Parses a serialized criteria object/string back into a usable criteria tree.', code: `const criteria = _parseCriteria(serialized);` },
+      { name: '_compactJson', summary: 'Serializes a criteria object into a compact JSON string, omitting empty or default fields.', code: `const json = _compactJson(criteria);` },
+      { name: '_formatCriteriaPreview', summary: 'Formats a criteria object into a human-readable preview string (e.g. for display above a query builder).', code: `_formatCriteriaPreview(criteria); // "status = 'active' AND age > 18"` },
+    ],
+  },
+  {
+    id: 'licensing',
+    label: '🔑 Licensing',
+    fns: [
+      { name: '_initialize', summary: 'Initializes the library with a license key, enabling licensed features for the current session.', code: `_initialize('YOUR-LICENSE-KEY');` },
+      { name: 'isLicensed', summary: 'Returns whether the current session has a valid, active license.', code: `if (isLicensed()) {
+  // licensed features available
+}` },
+      { name: 'getLicenseInfo', summary: 'Returns details about the current license (e.g. plan, expiry, seats) or null if unlicensed.', code: `const info = getLicenseInfo();` },
     ],
   },
 ];
