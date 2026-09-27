@@ -2,12 +2,12 @@
 id: injectCSS
 title: "_injectCSS"
 sidebar_label: "_injectCSS"
-description: "Injects a raw CSS string into the document as a <style> tag."
+description: "Injects a raw CSS string into the document as a `<style>` tag."
 ---
 
 # `_injectCSS`
 
-Injects a raw CSS string into the document as a <style> tag.
+Injects a raw CSS string into the document as a `<style>` tag.
 
 ## Usage
 

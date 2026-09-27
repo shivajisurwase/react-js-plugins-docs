@@ -2,12 +2,12 @@
 id: convertKeysToLabelPairs
 title: "_convertKeysToLabelPairs"
 sidebar_label: "_convertKeysToLabelPairs"
-description: "Converts an object of key-value pairs into an array of { label, value } pairs, useful for populating select/dropdown options."
+description: "Converts an object of key-value pairs into an array of `{ label, value }` pairs, useful for populating select/dropdown options."
 ---
 
 # `_convertKeysToLabelPairs`
 
-Converts an object of key-value pairs into an array of { label, value } pairs, useful for populating select/dropdown options.
+Converts an object of key-value pairs into an array of `{ label, value }` pairs, useful for populating select/dropdown options.
 
 ## Usage
 

@@ -437,7 +437,7 @@ console.log(local);
       { name: '_clamp', summary: 'Restricts a number to lie within a given minimum and maximum range.', code: `_clamp(15, 0, 10); // 10` },
       { name: '_roundTo', summary: 'Rounds a number to a given number of decimal places.', code: `_roundTo(3.14159, 2); // 3.14` },
       { name: '_randomInt', summary: 'Returns a random integer between a minimum and maximum value (inclusive).', code: `_randomInt(1, 6); // e.g. 4` },
-      { name: '_hexToRgb', summary: 'Converts a hex color string to an { r, g, b } object.', code: `_hexToRgb('#FF5733'); // { r: 255, g: 87, b: 51 }` },
+      { name: '_hexToRgb', summary: 'Converts a hex color string to an `{ r, g, b }` object.', code: `_hexToRgb('#FF5733'); // { r: 255, g: 87, b: 51 }` },
       { name: '_rgbToHex', summary: 'Converts RGB values to a hex color string.', code: `_rgbToHex(255, 87, 51); // '#ff5733'` },
     ],
   },
@@ -496,13 +496,13 @@ debounced();` },
 // { id: '123', active: 'true' }` },
       { name: '_toQueryString', summary: 'Serializes a plain object into a URL query string.', code: `_toQueryString({ id: 123, active: true }); // 'id=123&active=true'` },
       { name: '_disableDevTools', summary: 'Disables common browser DevTools shortcuts and the right-click context menu, typically used in production builds.', code: `_disableDevTools();` },
-      { name: '_injectCSS', summary: 'Injects a raw CSS string into the document as a <style> tag.', code: `_injectCSS('.hidden { display: none; }');` },
+      { name: '_injectCSS', summary: 'Injects a raw CSS string into the document as a `<style>` tag.', code: `_injectCSS('.hidden { display: none; }');` },
       { name: '_combineClasses', summary: 'Combines multiple class name values (strings, conditionals, arrays) into a single space-separated className string.', code: `_combineClasses('btn', isActive && 'btn-active', ['extra-class']);
 // 'btn btn-active extra-class'` },
       { name: '_speak', summary: 'Speaks the given text aloud using the browser SpeechSynthesis API.', code: `_speak('Hello there!');` },
       { name: '_executeJsonLogic', summary: 'Evaluates a JsonLogic rule object against a data object and returns the result.', code: `_executeJsonLogic({ '==': [{ var: 'status' }, 'active'] }, { status: 'active' });
 // true` },
-      { name: '_convertKeysToLabelPairs', summary: 'Converts an object of key-value pairs into an array of { label, value } pairs, useful for populating select/dropdown options.', code: `_convertKeysToLabelPairs({ active: 'Active', inactive: 'Inactive' });
+      { name: '_convertKeysToLabelPairs', summary: 'Converts an object of key-value pairs into an array of `{ label, value }` pairs, useful for populating select/dropdown options.', code: `_convertKeysToLabelPairs({ active: 'Active', inactive: 'Inactive' });
 // [{ label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]` },
     ],
   },
@@ -518,17 +518,6 @@ debounced();` },
       { name: '_parseCriteria', summary: 'Parses a serialized criteria object/string back into a usable criteria tree.', code: `const criteria = _parseCriteria(serialized);` },
       { name: '_compactJson', summary: 'Serializes a criteria object into a compact JSON string, omitting empty or default fields.', code: `const json = _compactJson(criteria);` },
       { name: '_formatCriteriaPreview', summary: 'Formats a criteria object into a human-readable preview string (e.g. for display above a query builder).', code: `_formatCriteriaPreview(criteria); // "status = 'active' AND age > 18"` },
-    ],
-  },
-  {
-    id: 'licensing',
-    label: '🔑 Licensing',
-    fns: [
-      { name: '_initialize', summary: 'Initializes the library with a license key, enabling licensed features for the current session.', code: `_initialize('YOUR-LICENSE-KEY');` },
-      { name: 'isLicensed', summary: 'Returns whether the current session has a valid, active license.', code: `if (isLicensed()) {
-  // licensed features available
-}` },
-      { name: 'getLicenseInfo', summary: 'Returns details about the current license (e.g. plan, expiry, seats) or null if unlicensed.', code: `const info = getLicenseInfo();` },
     ],
   },
 ];

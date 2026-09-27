@@ -2,12 +2,12 @@
 id: hexToRgb
 title: "_hexToRgb"
 sidebar_label: "_hexToRgb"
-description: "Converts a hex color string to an { r, g, b } object."
+description: "Converts a hex color string to an `{ r, g, b }` object."
 ---
 
 # `_hexToRgb`
 
-Converts a hex color string to an { r, g, b } object.
+Converts a hex color string to an `{ r, g, b }` object.
 
 ## Usage
 
